@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chat to Markdown Exporter (ChatGPT & Claude)
 // @namespace    https://github.com/wiks-sq/chat-to-markdown
-// @version      1.0.0
+// @version      1.0.1
 // @description  Adds a small "MD" button to ChatGPT and Claude chats: copy or download the conversation as clean Markdown (optional Obsidian frontmatter). Runs locally, no network, no tracking.
 // @author       wiks-sq
 // @license      MIT
@@ -27,6 +27,9 @@
     if (node.nodeType !== 1) return '';
     const t = node.tagName.toLowerCase();
     if (['script', 'style', 'button', 'svg', 'nav'].includes(t)) return '';
+    // Code block language label (a sibling right before <pre>): already on the fence.
+    const nx = node.nextElementSibling, nc = nx && nx.tagName === 'PRE' && nx.querySelector('code[data-code-language]');
+    if (nc && node.textContent.trim() === nc.getAttribute('data-code-language')) return '';
     switch (t) {
       case 'h1': case 'h2': case 'h3': case 'h4': case 'h5': case 'h6':
         return '\n\n' + '#'.repeat(+t[1]) + ' ' + kids(node).trim() + '\n\n';
@@ -38,7 +41,7 @@
       case 'code': return '`' + node.textContent + '`';
       case 'pre': {
         const c = node.querySelector('code');
-        const lang = ((c && c.className.match(/language-([\w+-]+)/)) || [])[1] || '';
+        const lang = (c && c.getAttribute('data-code-language')) || ((c && c.className.match(/language-([\w+-]+)/)) || [])[1] || '';
         return '\n\n```' + lang + '\n' + (c || node).textContent.replace(/\n$/, '') + '\n```\n\n';
       }
       case 'ul': case 'ol': {
@@ -69,9 +72,10 @@
   let site = 'Chat', msgs = [];
   if (/chatgpt\.com|chat\.openai\.com/.test(host)) {
     site = 'ChatGPT';
-    document.querySelectorAll('[data-message-author-role]').forEach(el => {
-      const role = el.getAttribute('data-message-author-role');
-      const body = el.querySelector('.markdown, .whitespace-pre-wrap') || el;
+    // Two ChatGPT markups: data-message-author-role (app), data-message-role (shared pages, late 2026).
+    document.querySelectorAll('[data-message-author-role], [data-message-role]').forEach(el => {
+      const role = el.getAttribute('data-message-author-role') || el.getAttribute('data-message-role');
+      const body = el.querySelector('.markdown, .whitespace-pre-wrap, [data-assistant-markdown], [data-user-message-bubble]') || el;
       msgs.push({ role: role === 'user' ? 'You' : 'ChatGPT', text: clean(md(body)) });
     });
   } else if (/claude\.ai/.test(host)) {

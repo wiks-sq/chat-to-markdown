@@ -10,7 +10,7 @@ Not affiliated with OpenAI or Anthropic. MIT licensed.
 
 ## Userscript version
 
-[Install](https://raw.githubusercontent.com/wiks-sq/chat-to-markdown/main/userscript/chat-to-markdown.user.js) with Tampermonkey or Violentmonkey (click the link with the extension enabled).
+[Install](https://raw.githubusercontent.com/wiks-sq/chat-to-markdown/main/userscript/chat-to-markdown.user.js) with Tampermonkey or Violentmonkey (click the link with the extension enabled). It adds an "MD" button to the chat page. ChatGPT extraction was last checked on a live shared-conversation page on 2026-12-16.
 
 ## Privacy
 
