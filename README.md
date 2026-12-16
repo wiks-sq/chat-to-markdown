@@ -7,3 +7,7 @@ Firefox add-on: export the open ChatGPT or Claude conversation to clean Markdown
 - Handles headings, lists, tables, code blocks (with language), links, quotes.
 
 Not affiliated with OpenAI or Anthropic. MIT licensed.
+
+## Userscript version
+
+[Install](https://raw.githubusercontent.com/wiks-sq/chat-to-markdown/main/userscript/chat-to-markdown.user.js) with Tampermonkey or Violentmonkey (click the link with the extension enabled).
