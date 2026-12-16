@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Chat to Markdown Exporter",
+  "short_name": "ChatToMD",
+  "version": "1.0.0",
+  "description": "Export the open ChatGPT or Claude conversation to clean Markdown (copy or .md download, optional Obsidian frontmatter). Runs locally, no network, no tracking.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {"default_title": "Export chat to Markdown", "default_popup": "popup.html", "default_icon": {"48": "icons/icon48.png"}},
+  "icons": {"48": "icons/icon48.png", "128": "icons/icon128.png"},
+  "browser_specific_settings": {"gecko": {"id": "chat-to-markdown@marginnotes.me", "strict_min_version": "140.0", "data_collection_permissions": {"required": ["none"]}}, "gecko_android": {"strict_min_version": "142.0"}}
+}
