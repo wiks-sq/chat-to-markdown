@@ -7,6 +7,8 @@
     if (node.nodeType !== 1) return '';
     const t = node.tagName.toLowerCase();
     if (['script', 'style', 'button', 'svg', 'nav'].includes(t)) return '';
+    // Screen-reader-only headings and code block chrome (Claude) are not message content.
+    if (node.matches('.sr-only, [data-chrome]')) return '';
     // Code block language label (a sibling right before <pre>): already on the fence.
     const nx = node.nextElementSibling, nc = nx && nx.tagName === 'PRE' && nx.querySelector('code[data-code-language]');
     if (nc && node.textContent.trim() === nc.getAttribute('data-code-language')) return '';
@@ -60,12 +62,20 @@
     });
   } else if (/claude\.ai/.test(host)) {
     site = 'Claude';
-    document.querySelectorAll('[data-testid="user-message"], .font-claude-response, [data-is-streaming]').forEach(el => {
-      if (msgs.length && el.closest('.font-claude-response') && el.closest('.font-claude-response') !== el) return;
+    // Late 2026 markup: assistant turns are [data-testid="assistant-message"]; older: .font-claude-response.
+    const turns = '[data-testid="user-message"], [data-testid="assistant-message"], .font-claude-response, [data-is-streaming]';
+    document.querySelectorAll(turns).forEach(el => {
+      if (el.parentElement.closest(turns)) return;
       const user = el.matches('[data-testid="user-message"]');
-      msgs.push({ role: user ? 'You' : 'Claude', text: clean(md(el)) });
+      // Answer text lives in Prose blocks; the rest of a turn is tool status, buttons and dates.
+      const prose = user ? [] : Array.from(el.querySelectorAll('[data-cds="Prose"]')).filter(x => !x.parentElement.closest('[data-cds="Prose"]'));
+      msgs.push({ role: user ? 'You' : 'Claude', text: clean((prose.length ? prose : [el]).map(md).join('\n\n')) });
     });
   }
   msgs = msgs.filter(m => m.text);
-  return { site, title: document.title.replace(/\s*[|\-–]\s*(ChatGPT|Claude)\s*$/i, '').trim() || 'Conversation', url: location.href, msgs };
+  let title = document.title.replace(/\s*[|\-–]\s*(ChatGPT|Claude)\s*$/i, '').trim();
+  if (site === 'Claude' && /^(Claude)?$/.test(title)) {
+    title = Array.from(document.querySelectorAll('h1'), h => h.textContent.trim()).find(x => x && x !== 'Claude') || '';
+  }
+  return { site, title: title || 'Conversation', url: location.href, msgs };
 })();
