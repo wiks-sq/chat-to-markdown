@@ -11,3 +11,7 @@ Not affiliated with OpenAI or Anthropic. MIT licensed.
 ## Userscript version
 
 [Install](https://raw.githubusercontent.com/wiks-sq/chat-to-markdown/main/userscript/chat-to-markdown.user.js) with Tampermonkey or Violentmonkey (click the link with the extension enabled).
+
+## Privacy
+
+Chat to Markdown (free edition, as submitted to extension stores) has no server, collects no analytics and sends nothing anywhere. It reads the chat page only when you click it. Your two frontmatter checkbox settings are stored locally in your browser.
