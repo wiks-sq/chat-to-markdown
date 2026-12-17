@@ -15,3 +15,7 @@ Not affiliated with OpenAI or Anthropic. MIT licensed.
 ## Privacy
 
 Chat to Markdown (free edition, as submitted to extension stores) has no server, collects no analytics and sends nothing anywhere. It reads the chat page only when you click it. Your two frontmatter checkbox settings are stored locally in your browser.
+
+---
+
+Free and open source. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/wikssq) ☕
